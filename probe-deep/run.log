@@ -1,0 +1,309 @@
+GET https://lotsroad.com/robots.txt -> 200 (346 bytes)
+robots.txt allows https://lotsroad.com/
+GET https://lotsroad.com/ -> 200 (118111 bytes)
+GET https://auctions.lotsroad.com/robots.txt -> 200 (459 bytes)
+robots.txt allows https://auctions.lotsroad.com/upcoming-auctions/
+GET https://auctions.lotsroad.com/upcoming-auctions/ -> HTTP 403 (attempt 1)
+  skip https://auctions.lotsroad.com/upcoming-auctions/ (HTTP 403 for https://auctions.lotsroad.com/upcoming-auctions/)
+GET https://www.lotsroad.com/robots.txt -> 200 (346 bytes)
+robots.txt allows https://www.lotsroad.com/upcoming-events/
+GET https://www.lotsroad.com/upcoming-events/ -> 200 (65069 bytes)
+robots.txt allows https://auctions.lotsroad.com/auction/details/-the-prints-sale---weds-2nd-december/?au=131
+GET https://auctions.lotsroad.com/auction/details/-the-prints-sale---weds-2nd-december/?au=131 -> HTTP 403 (attempt 1)
+  skip https://auctions.lotsroad.com/auction/details/-the-prints-sale---weds-2nd-december/?au=131 (HTTP 403 for https://auctions.lotsroad.com/auction/details/-the-prints-sale---we)
+robots.txt allows https://auctions.lotsroad.com/auction-results/
+GET https://auctions.lotsroad.com/auction-results/ -> HTTP 403 (attempt 1)
+  skip https://auctions.lotsroad.com/auction-results/ (HTTP 403 for https://auctions.lotsroad.com/auction-results/)
+robots.txt allows https://auctions.lotsroad.com/auction/details/-december-fine-interiors-sale---7th-december/?au=132&pp=96&so=2&pn=1
+GET https://auctions.lotsroad.com/auction/details/-december-fine-interiors-sale---7th-december/?au=132&pp=96&so=2&pn=1 -> HTTP 403 (attempt 1)
+  skip https://auctions.lotsroad.com/auction/details/-december-fine-interiors-sale---7th-december/?au=132&pp=96&so=2&pn=1 (HTTP 403 for https://auctions.lotsroad.com/auction/details/-december-fine-interi)
+robots.txt allows https://auctions.lotsroad.com/auction/details/-luxe-sale---tuesday-1st-december/?au=122
+GET https://auctions.lotsroad.com/auction/details/-luxe-sale---tuesday-1st-december/?au=122 -> HTTP 403 (attempt 1)
+  skip https://auctions.lotsroad.com/auction/details/-luxe-sale---tuesday-1st-december/?au=122 (HTTP 403 for https://auctions.lotsroad.com/auction/details/-luxe-sale---tuesday-)
+robots.txt allows https://auctions.lotsroad.com/auction/details/-the-interiors-sale---monday-30th-november/?au=130
+GET https://auctions.lotsroad.com/auction/details/-the-interiors-sale---monday-30th-november/?au=130 -> HTTP 403 (attempt 1)
+  skip https://auctions.lotsroad.com/auction/details/-the-interiors-sale---monday-30th-november/?au=130 (HTTP 403 for https://auctions.lotsroad.com/auction/details/-the-interiors-sale--)
+robots.txt allows https://auctions.lotsroad.com/auction/details/-the-music-sale---weds-25th-november/?au=125
+GET https://auctions.lotsroad.com/auction/details/-the-music-sale---weds-25th-november/?au=125 -> HTTP 403 (attempt 1)
+  skip https://auctions.lotsroad.com/auction/details/-the-music-sale---weds-25th-november/?au=125 (HTTP 403 for https://auctions.lotsroad.com/auction/details/-the-music-sale---wed)
+  skip https://www.easyliveauction.com/auctioneers/lotsroad/ (www.easyliveauction.com is on the never-fetch list (terms forbid automated acces)
+lots-road-auctions -> 2 pages saved (ok)
+GET https://gorringes.co.uk/robots.txt -> 200 (2259 bytes)
+robots.txt allows https://gorringes.co.uk/
+GET https://gorringes.co.uk/ -> 200 (135562 bytes)
+robots.txt allows https://gorringes.co.uk/calendar
+GET https://gorringes.co.uk/calendar -> 200 (147308 bytes)
+robots.txt DISALLOWS https://gorringes.co.uk/search/upcominglots
+  skip https://gorringes.co.uk/search/upcominglots (robots.txt disallows https://gorringes.co.uk/search/upcominglots)
+GET https://bid.gorringes.co.uk/robots.txt -> HTTP 403 (attempt 1)
+robots.txt DISALLOWS https://bid.gorringes.co.uk/auctions
+  skip https://bid.gorringes.co.uk/auctions (robots.txt disallows https://bid.gorringes.co.uk/auctions)
+robots.txt DISALLOWS https://gorringes.co.uk/search/upcominglots/
+  skip https://gorringes.co.uk/search/upcominglots/ (robots.txt disallows https://gorringes.co.uk/search/upcominglots/)
+GET https://www.gorringes.co.uk/robots.txt -> 200 (2259 bytes)
+robots.txt allows https://www.gorringes.co.uk/calendar
+GET https://www.gorringes.co.uk/calendar -> 200 (147308 bytes)
+GET https://auction.gorringes.co.uk/robots.txt -> HTTP 404 (attempt 1)
+robots.txt allows https://auction.gorringes.co.uk/asp/cataloguesearch.asp
+GET https://auction.gorringes.co.uk/asp/cataloguesearch.asp -> 200 (31550 bytes)
+robots.txt allows https://gorringes.co.uk/auction-glossary
+GET https://gorringes.co.uk/auction-glossary -> 200 (121119 bytes)
+gorringe-s -> 5 pages saved (ok)
+GET https://lockdales.com/robots.txt -> 200 (491 bytes)
+robots.txt allows https://lockdales.com/
+GET https://lockdales.com/ -> 200 (1770082 bytes)
+GET https://www.lockdales.com/robots.txt -> 200 (491 bytes)
+robots.txt allows https://www.lockdales.com/about-our-auctions
+GET https://www.lockdales.com/about-our-auctions -> 200 (1297517 bytes)
+GET https://auctions.lockdales.com/robots.txt -> 200 (245 bytes)
+robots.txt allows https://auctions.lockdales.com/
+GET https://auctions.lockdales.com/ -> 200 (118950 bytes)
+robots.txt allows https://www.lockdales.com/what-we-buy-auction
+GET https://www.lockdales.com/what-we-buy-auction -> 200 (1229150 bytes)
+robots.txt allows https://www.lockdales.com
+GET https://www.lockdales.com -> 200 (1770082 bytes)
+lockdales -> 5 pages saved (ok)
+GET https://gardinerhoulgate.co.uk/robots.txt -> 200 (104 bytes)
+robots.txt allows https://gardinerhoulgate.co.uk/
+GET https://gardinerhoulgate.co.uk/ -> 200 (41097 bytes)
+GET https://auctions.gardinerhoulgate.co.uk/robots.txt -> 200 (291 bytes)
+robots.txt allows https://auctions.gardinerhoulgate.co.uk/
+GET https://auctions.gardinerhoulgate.co.uk/ -> 200 (120106 bytes)
+robots.txt allows https://gardinerhoulgate.co.uk/calendar-of-sales
+GET https://gardinerhoulgate.co.uk/calendar-of-sales -> 200 (31541 bytes)
+robots.txt allows https://auctions.gardinerhoulgate.co.uk/auction-results/
+GET https://auctions.gardinerhoulgate.co.uk/auction-results/ -> 200 (257557 bytes)
+robots.txt allows https://gardinerhoulgate.co.uk/digital-catalogues
+GET https://gardinerhoulgate.co.uk/digital-catalogues -> 200 (35380 bytes)
+gardiner-houlgate -> 5 pages saved (ok)
+GET https://lawrences.co.uk/robots.txt -> 200 (76 bytes)
+robots.txt allows https://lawrences.co.uk/
+GET https://lawrences.co.uk/ -> 200 (41200 bytes)
+robots.txt allows https://lawrences.co.uk/auction-calendar/
+GET https://lawrences.co.uk/auction-calendar/ -> 200 (43196 bytes)
+robots.txt allows https://lawrences.co.uk/auctions/
+GET https://lawrences.co.uk/auctions/ -> 200 (140877 bytes)
+GET https://auctions.lawrences.co.uk/robots.txt -> 200 (367 bytes)
+robots.txt allows https://auctions.lawrences.co.uk/en/themes/5111-winter-20th-century-art-design-sale
+GET https://auctions.lawrences.co.uk/en/themes/5111-winter-20th-century-art-design-sale -> 200 (171066 bytes)
+robots.txt allows https://lawrences.co.uk/sales/fine-art-sales/fs200721/view-lot/1016/
+GET https://lawrences.co.uk/sales/fine-art-sales/fs200721/view-lot/1016/ -> 200 (38665 bytes)
+lawrences -> 5 pages saved (ok)
+GET https://plymouthauctions.co.uk/robots.txt -> 200 (465 bytes)
+robots.txt allows https://plymouthauctions.co.uk/
+GET https://plymouthauctions.co.uk/ -> 200 (111456 bytes)
+GET https://bid.plymouthauctions.co.uk/robots.txt -> HTTP 403 (attempt 1)
+robots.txt DISALLOWS https://bid.plymouthauctions.co.uk/
+  skip https://bid.plymouthauctions.co.uk/ (robots.txt disallows https://bid.plymouthauctions.co.uk/)
+robots.txt allows https://plymouthauctions.co.uk/auctions/
+GET https://plymouthauctions.co.uk/auctions/ -> 200 (92029 bytes)
+robots.txt allows https://plymouthauctions.co.uk/buy-sell-faqs/buying-with-plymouth-auction-rooms/
+GET https://plymouthauctions.co.uk/buy-sell-faqs/buying-with-plymouth-auction-rooms/ -> 200 (72353 bytes)
+robots.txt allows https://plymouthauctions.co.uk/buy-sell-faqs/selling-with-plymouth-auction-rooms/
+GET https://plymouthauctions.co.uk/buy-sell-faqs/selling-with-plymouth-auction-rooms/ -> 200 (67738 bytes)
+robots.txt allows https://plymouthauctions.co.uk/lot-alerts/
+GET https://plymouthauctions.co.uk/lot-alerts/ -> 200 (91006 bytes)
+plymouth-auction-rooms -> 5 pages saved (ok)
+GET https://fieldingsauctioneers.co.uk/robots.txt -> 200 (0 bytes)
+robots.txt allows https://fieldingsauctioneers.co.uk/
+GET https://fieldingsauctioneers.co.uk/ -> 200 (80728 bytes)
+robots.txt allows https://fieldingsauctioneers.co.uk/auctions
+GET https://fieldingsauctioneers.co.uk/auctions -> 200 (109023 bytes)
+GET https://auctions.fieldingsauctioneers.co.uk/robots.txt -> HTTP 404 (attempt 1)
+robots.txt allows https://auctions.fieldingsauctioneers.co.uk/auction-results/
+GET https://auctions.fieldingsauctioneers.co.uk/auction-results/ -> 200 (230344 bytes)
+robots.txt allows https://fieldingsauctioneers.co.uk/buying-at-auction
+GET https://fieldingsauctioneers.co.uk/buying-at-auction -> 200 (54979 bytes)
+robots.txt allows https://auctions.fieldingsauctioneers.co.uk/catalogue/lot/f8d4647163b820e2924dbc3d0757004d/9b615028af0ce7db085bb45d23efc09c/decades-of-design-including-clarice-cliff-a-two-day-s-lot-220/
+GET https://auctions.fieldingsauctioneers.co.uk/catalogue/lot/f8d4647163b820e2924dbc3d0757004d/9b615028af0ce7db085bb45d23efc09c/decades-of-design-including-clarice-cliff-a-two-day-s-lot-220/ -> 200 (65817 bytes)
+robots.txt allows https://auctions.fieldingsauctioneers.co.uk/catalogue/lot/0f8cbbdf030f51ab421daa1ebb7acda6/2962609b087211c86f30dd0772610b3a/antiques-interiors-a-two-day-sale-lot-652/
+GET https://auctions.fieldingsauctioneers.co.uk/catalogue/lot/0f8cbbdf030f51ab421daa1ebb7acda6/2962609b087211c86f30dd0772610b3a/antiques-interiors-a-two-day-sale-lot-652/ -> 200 (75245 bytes)
+robots.txt allows https://auctions.fieldingsauctioneers.co.uk/catalogue/lot/2883d092793326373dc3b5e846729324/2962609b087211c86f30dd0772610b3a/the-january-sale-over-1000-lots-in-a-live-online-two-lot-662/
+GET https://auctions.fieldingsauctioneers.co.uk/catalogue/lot/2883d092793326373dc3b5e846729324/2962609b087211c86f30dd0772610b3a/the-january-sale-over-1000-lots-in-a-live-online-two-lot-662/ -> 200 (75137 bytes)
+fieldings -> 7 pages saved (ok)
+GET https://hansonsauctioneers.co.uk/robots.txt -> 200 (182 bytes)
+robots.txt allows https://hansonsauctioneers.co.uk/
+GET https://hansonsauctioneers.co.uk/ -> 200 (166428 bytes)
+GET https://auctions.hansonsauctioneers.co.uk/robots.txt -> 200 (379 bytes)
+robots.txt allows https://auctions.hansonsauctioneers.co.uk/auctions/
+GET https://auctions.hansonsauctioneers.co.uk/auctions/ -> 200 (137284 bytes)
+robots.txt allows https://hansonsauctioneers.co.uk/auctions/
+GET https://hansonsauctioneers.co.uk/auctions/ -> 200 (172860 bytes)
+robots.txt allows https://hansonsauctioneers.co.uk/auction/the-derbyshire-fine-art-silver-jewellery-watches-auction-2/
+GET https://hansonsauctioneers.co.uk/auction/the-derbyshire-fine-art-silver-jewellery-watches-auction-2/ -> 200 (158385 bytes)
+robots.txt allows https://auctions.hansonsauctioneers.co.uk/catalogue/f220ad5ef768ace9ba3667df7d808a51/a4ea5662dfdd714dd24e999c0ecc040d/two-day-christmas-derbyshire-fine-art-sale-to-include-the-c/
+GET https://auctions.hansonsauctioneers.co.uk/catalogue/f220ad5ef768ace9ba3667df7d808a51/a4ea5662dfdd714dd24e999c0ecc040d/two-day-christmas-derbyshire-fine-art-sale-to-include-the-c/ -> 200 (46177 bytes)
+hansons -> 5 pages saved (ok)
+GET https://mellorsandkirk.com/robots.txt -> 200 (79 bytes)
+robots.txt allows https://mellorsandkirk.com/
+GET https://mellorsandkirk.com/ -> 200 (31012 bytes)
+robots.txt allows https://mellorsandkirk.com/auction-calendar/
+GET https://mellorsandkirk.com/auction-calendar/ -> 200 (27872 bytes)
+GET https://auctions.mellorsandkirk.com/robots.txt -> 200 (245 bytes)
+robots.txt allows https://auctions.mellorsandkirk.com/auction-results/
+GET https://auctions.mellorsandkirk.com/auction-results/ -> 200 (171576 bytes)
+robots.txt allows https://mellorsandkirk.com/sale-results/
+GET https://mellorsandkirk.com/sale-results/ -> 200 (171576 bytes)
+robots.txt allows https://auctions.mellorsandkirk.com/catalogue/lot/627166e3c73d86902323bab4f232450b/4f177e56044f68c0321c00430764407b/fine-art-antiques-collectors-sale-lot-101/
+GET https://auctions.mellorsandkirk.com/catalogue/lot/627166e3c73d86902323bab4f232450b/4f177e56044f68c0321c00430764407b/fine-art-antiques-collectors-sale-lot-101/ -> 200 (52435 bytes)
+robots.txt allows https://auctions.mellorsandkirk.com/catalogue/lot/55864b52de08efc7ec0b794d87b19400/4f177e56044f68c0321c00430764407b/fine-art-antiques-collectors-sale-lot-222/
+GET https://auctions.mellorsandkirk.com/catalogue/lot/55864b52de08efc7ec0b794d87b19400/4f177e56044f68c0321c00430764407b/fine-art-antiques-collectors-sale-lot-222/ -> 200 (53541 bytes)
+robots.txt allows https://auctions.mellorsandkirk.com/catalogue/lot/c9537ad0bb12fd630b55e01edd214e45/4f177e56044f68c0321c00430764407b/fine-art-antiques-collectors-sale-lot-5/
+GET https://auctions.mellorsandkirk.com/catalogue/lot/c9537ad0bb12fd630b55e01edd214e45/4f177e56044f68c0321c00430764407b/fine-art-antiques-collectors-sale-lot-5/ -> 200 (50148 bytes)
+mellors-kirk -> 7 pages saved (ok)
+GET https://serrell.com/robots.txt -> 200 (173 bytes)
+robots.txt allows https://serrell.com/
+GET https://serrell.com/ -> 200 (83140 bytes)
+GET https://www.serrell.com/robots.txt -> 200 (173 bytes)
+robots.txt allows https://www.serrell.com/auctions/
+GET https://www.serrell.com/auctions/ -> 200 (83181 bytes)
+robots.txt allows https://www.serrell.com/auctions/buying-at-auction/
+GET https://www.serrell.com/auctions/buying-at-auction/ -> 200 (84349 bytes)
+robots.txt allows https://www.serrell.com/auctions/selling-at-auction/
+GET https://www.serrell.com/auctions/selling-at-auction/ -> 200 (78930 bytes)
+philip-serrell -> 4 pages saved (ok)
+GET https://trevanion.com/robots.txt -> 200 (171 bytes)
+robots.txt allows https://trevanion.com/
+GET https://trevanion.com/ -> 200 (297276 bytes)
+robots.txt allows https://trevanion.com/auctions/
+GET https://trevanion.com/auctions/ -> 200 (169375 bytes)
+GET https://auctions.trevanion.com/robots.txt -> 200 (245 bytes)
+robots.txt allows https://auctions.trevanion.com/auctions/
+GET https://auctions.trevanion.com/auctions/ -> 200 (31212 bytes)
+robots.txt allows https://auctions.trevanion.com/catalogue/aa1d49f3e98ab72009b311f51324be22/a7180bf4bbbb20d27ed1aac9c041a473/the-february-fine-art-antique-auction/
+GET https://auctions.trevanion.com/catalogue/aa1d49f3e98ab72009b311f51324be22/a7180bf4bbbb20d27ed1aac9c041a473/the-february-fine-art-antique-auction/ -> 200 (349159 bytes)
+robots.txt allows https://trevanion.com/buying/
+GET https://trevanion.com/buying/ -> 200 (126530 bytes)
+robots.txt allows https://auctions.trevanion.com/catalogue/lot/3b2503aa99604c54474f8fbc0cc042f6/a7180bf4bbbb20d27ed1aac9c041a473/the-february-fine-art-antique-auction-lot-1/
+GET https://auctions.trevanion.com/catalogue/lot/3b2503aa99604c54474f8fbc0cc042f6/a7180bf4bbbb20d27ed1aac9c041a473/the-february-fine-art-antique-auction-lot-1/ -> 200 (39418 bytes)
+robots.txt allows https://auctions.trevanion.com/catalogue/lot/dedb8e37a4de4e698f69a0f417c28c2c/a7180bf4bbbb20d27ed1aac9c041a473/the-february-fine-art-antique-auction-lot-2/
+GET https://auctions.trevanion.com/catalogue/lot/dedb8e37a4de4e698f69a0f417c28c2c/a7180bf4bbbb20d27ed1aac9c041a473/the-february-fine-art-antique-auction-lot-2/ -> 200 (39995 bytes)
+robots.txt allows https://auctions.trevanion.com/catalogue/lot/5d2d38f410ab83af986318e437f49b31/a7180bf4bbbb20d27ed1aac9c041a473/the-february-fine-art-antique-auction-lot-3/
+GET https://auctions.trevanion.com/catalogue/lot/5d2d38f410ab83af986318e437f49b31/a7180bf4bbbb20d27ed1aac9c041a473/the-february-fine-art-antique-auction-lot-3/ -> 200 (39388 bytes)
+trevanion-was-trevanion-dean -> 8 pages saved (ok)
+GET https://1818auctioneers.co.uk/robots.txt -> 200 (183 bytes)
+robots.txt allows https://1818auctioneers.co.uk/
+GET https://1818auctioneers.co.uk/ -> 200 (90508 bytes)
+GET https://auctions.1818auctioneers.co.uk/robots.txt -> HTTP 403 (attempt 1)
+robots.txt DISALLOWS https://auctions.1818auctioneers.co.uk/auctions
+  skip https://auctions.1818auctioneers.co.uk/auctions (robots.txt disallows https://auctions.1818auctioneers.co.uk/auctions)
+GET https://www.1818auctioneers.co.uk/robots.txt -> 200 (183 bytes)
+robots.txt allows https://www.1818auctioneers.co.uk/auction-dates/
+GET https://www.1818auctioneers.co.uk/auction-dates/ -> 200 (66063 bytes)
+robots.txt allows https://www.1818auctioneers.co.uk/2026/08/picture-this-junes-art-auction-highlights/
+GET https://www.1818auctioneers.co.uk/2026/08/picture-this-junes-art-auction-highlights/ -> 200 (66147 bytes)
+1818-auctioneers -> 3 pages saved (ok)
+GET https://davidduggleby.com/robots.txt -> 200 (1317 bytes)
+robots.txt allows https://davidduggleby.com/
+GET https://davidduggleby.com/ -> 200 (522985 bytes)
+robots.txt allows https://davidduggleby.com/auctions/
+GET https://davidduggleby.com/auctions/ -> 200 (304200 bytes)
+GET https://www.davidduggleby.com/robots.txt -> 200 (1317 bytes)
+robots.txt allows https://www.davidduggleby.com/auctions/2787/Modern-Art/
+GET https://www.davidduggleby.com/auctions/2787/Modern-Art/ -> 200 (640147 bytes)
+robots.txt allows https://davidduggleby.com/services/buying.aspx
+GET https://davidduggleby.com/services/buying.aspx -> 200 (281170 bytes)
+david-duggleby -> 4 pages saved (ok)
+GET https://mitchellsauction.co.uk/robots.txt -> 200 (175 bytes)
+robots.txt allows https://mitchellsauction.co.uk/
+GET https://mitchellsauction.co.uk/ -> 200 (8095 bytes)
+mitchells -> 1 pages saved (ok)
+GET https://anthemionauction.com/robots.txt -> 200 (213 bytes)
+robots.txt allows https://anthemionauction.com/
+GET https://anthemionauction.com/ -> 200 (123150 bytes)
+robots.txt allows https://anthemionauction.com/about-us/auction_dates-asp/
+GET https://anthemionauction.com/about-us/auction_dates-asp/ -> 200 (136029 bytes)
+robots.txt allows https://anthemionauction.com/about-us/auction-catalogue/
+GET https://anthemionauction.com/about-us/auction-catalogue/ -> HTTP 403 (attempt 1)
+  skip https://anthemionauction.com/about-us/auction-catalogue/ (HTTP 403 for https://anthemionauction.com/about-us/auction-catalogue/)
+robots.txt allows https://anthemionauction.com/past-auction-results/
+GET https://anthemionauction.com/past-auction-results/ -> 200 (142743 bytes)
+robots.txt allows https://anthemionauction.com/?page_id=4247
+GET https://anthemionauction.com/?page_id=4247 -> HTTP 404 (attempt 1)
+  skip https://anthemionauction.com/?page_id=4247 (HTTP 404 for https://anthemionauction.com/?page_id=4247)
+robots.txt allows https://anthemionauction.com/buying-at-auction/
+GET https://anthemionauction.com/buying-at-auction/ -> 200 (182502 bytes)
+anthemion-auctions -> 4 pages saved (ok)
+GET https://morganevans.com/robots.txt -> HTTP 404 (attempt 1)
+robots.txt allows https://morganevans.com/
+GET https://morganevans.com/ -> 200 (16663 bytes)
+GET https://www.morganevans.com/robots.txt -> HTTP 404 (attempt 1)
+robots.txt allows https://www.morganevans.com/en/machinery-tools-vehicles/tools-machinery-auction
+GET https://www.morganevans.com/en/machinery-tools-vehicles/tools-machinery-auction -> 200 (15382 bytes)
+robots.txt allows https://www.morganevans.com/en/machinery-tools-vehicles/vehicle-auction
+GET https://www.morganevans.com/en/machinery-tools-vehicles/vehicle-auction -> 200 (13022 bytes)
+morgan-evans -> 3 pages saved (ok)
+GET https://peterfrancis.co.uk/robots.txt -> 200 (245 bytes)
+robots.txt allows https://peterfrancis.co.uk/
+GET https://peterfrancis.co.uk/ -> 200 (88165 bytes)
+robots.txt allows https://peterfrancis.co.uk/auctions
+GET https://peterfrancis.co.uk/auctions -> 200 (61769 bytes)
+robots.txt allows https://peterfrancis.co.uk/calendar
+GET https://peterfrancis.co.uk/calendar -> 200 (54759 bytes)
+robots.txt allows https://peterfrancis.co.uk/auction-results
+GET https://peterfrancis.co.uk/auction-results -> 200 (217910 bytes)
+robots.txt allows https://peterfrancis.co.uk/catalogue/5A2566EC18FDBD1C3C25F4834B418E2D/634EE3A1A303F30DD2F30DB1954EA530/antiques-furniture-collectors-toys-gold-silver-jewelle/
+GET https://peterfrancis.co.uk/catalogue/5A2566EC18FDBD1C3C25F4834B418E2D/634EE3A1A303F30DD2F30DB1954EA530/antiques-furniture-collectors-toys-gold-silver-jewelle/ -> 200 (372615 bytes)
+robots.txt allows https://peterfrancis.co.uk/catalogue/lot/FBA5F073B6AFB687C9F3764BEA3BE38D/634EE3A1A303F30DD2F30DB1954EA530/antiques-collectors-no-furniture-lot-105/
+GET https://peterfrancis.co.uk/catalogue/lot/FBA5F073B6AFB687C9F3764BEA3BE38D/634EE3A1A303F30DD2F30DB1954EA530/antiques-collectors-no-furniture-lot-105/ -> 200 (67698 bytes)
+robots.txt allows https://peterfrancis.co.uk/catalogue/lot/8414068A574B970E77E1C081576B3B93/634EE3A1A303F30DD2F30DB1954EA530/antiques-furniture-tools-collectors-gold-silver-j-lot-598/
+GET https://peterfrancis.co.uk/catalogue/lot/8414068A574B970E77E1C081576B3B93/634EE3A1A303F30DD2F30DB1954EA530/antiques-furniture-tools-collectors-gold-silver-j-lot-598/ -> 200 (69029 bytes)
+robots.txt allows https://peterfrancis.co.uk/catalogue/lot/F62F14AA397C241FCA1F0D9D1C950B4A/634EE3A1A303F30DD2F30DB1954EA530/antiques-furnishings-collectors-lot-507/
+GET https://peterfrancis.co.uk/catalogue/lot/F62F14AA397C241FCA1F0D9D1C950B4A/634EE3A1A303F30DD2F30DB1954EA530/antiques-furnishings-collectors-lot-507/ -> 200 (66851 bytes)
+peter-francis -> 8 pages saved (ok)
+GET https://rogersjones.co.uk/robots.txt -> HTTP 404 (attempt 1)
+robots.txt allows https://rogersjones.co.uk/
+GET https://rogersjones.co.uk/ -> 200 (109598 bytes)
+GET https://www.rogersjones.co.uk/robots.txt -> HTTP 404 (attempt 1)
+robots.txt allows https://www.rogersjones.co.uk/en/forthcoming-sales
+GET https://www.rogersjones.co.uk/en/forthcoming-sales -> 200 (83260 bytes)
+robots.txt allows https://www.rogersjones.co.uk/en/welsh-antiques-welsh-ceramics-welsh-fine-art
+GET https://www.rogersjones.co.uk/en/welsh-antiques-welsh-ceramics-welsh-fine-art -> 200 (139861 bytes)
+robots.txt allows https://www.rogersjones.co.uk/en/selling
+GET https://www.rogersjones.co.uk/en/selling -> 200 (84303 bytes)
+GET https://auctions.rogersjones.co.uk/robots.txt -> HTTP 403 (attempt 1)
+robots.txt DISALLOWS https://auctions.rogersjones.co.uk/past-auctions/rogers10344/lot-details/5b14b1c8-c71f-4a55-a620-ad5000ef157a
+  skip https://auctions.rogersjones.co.uk/past-auctions/rogers10344/lot-details/5b14b1c8-c71f-4a55-a620-ad5000ef157a (robots.txt disallows https://auctions.rogersjones.co.uk/past-auctions/rogers1034)
+rogers-jones -> 4 pages saved (ok)
+GET https://bloomfieldauctions.co.uk/robots.txt -> 200 (132 bytes)
+robots.txt allows https://bloomfieldauctions.co.uk/
+GET https://bloomfieldauctions.co.uk/ -> 200 (431779 bytes)
+GET https://auctions.bloomfieldauctions.co.uk/robots.txt -> network error <urlopen error [Errno -2] Name or service not known> (attempt 1)
+GET https://auctions.bloomfieldauctions.co.uk/robots.txt -> network error <urlopen error [Errno -2] Name or service not known> (attempt 2)
+GET https://auctions.bloomfieldauctions.co.uk/robots.txt -> network error <urlopen error [Errno -2] Name or service not known> (attempt 3)
+robots.txt DISALLOWS https://auctions.bloomfieldauctions.co.uk/auctions/
+  skip https://auctions.bloomfieldauctions.co.uk/auctions/ (robots.txt disallows https://auctions.bloomfieldauctions.co.uk/auctions/)
+GET https://bid.bloomfieldauctions.co.uk/robots.txt -> network error <urlopen error [Errno -2] Name or service not known> (attempt 1)
+GET https://bid.bloomfieldauctions.co.uk/robots.txt -> network error <urlopen error [Errno -2] Name or service not known> (attempt 2)
+GET https://bid.bloomfieldauctions.co.uk/robots.txt -> network error <urlopen error [Errno -2] Name or service not known> (attempt 3)
+robots.txt DISALLOWS https://bid.bloomfieldauctions.co.uk/auctions
+  skip https://bid.bloomfieldauctions.co.uk/auctions (robots.txt disallows https://bid.bloomfieldauctions.co.uk/auctions)
+robots.txt allows https://bloomfieldauctions.co.uk/auctions
+GET https://bloomfieldauctions.co.uk/auctions -> HTTP 404 (attempt 1)
+  skip https://bloomfieldauctions.co.uk/auctions (HTTP 404 for https://bloomfieldauctions.co.uk/auctions)
+robots.txt DISALLOWS https://auctions.bloomfieldauctions.co.uk/auction-results/
+  skip https://auctions.bloomfieldauctions.co.uk/auction-results/ (robots.txt disallows https://auctions.bloomfieldauctions.co.uk/auction-results/)
+robots.txt allows https://bloomfieldauctions.co.uk/request-an-auction-estimate/
+GET https://bloomfieldauctions.co.uk/request-an-auction-estimate/ -> 200 (373798 bytes)
+robots.txt allows https://bloomfieldauctions.co.uk/auction-items
+GET https://bloomfieldauctions.co.uk/auction-items -> HTTP 404 (attempt 1)
+  skip https://bloomfieldauctions.co.uk/auction-items (HTTP 404 for https://bloomfieldauctions.co.uk/auction-items)
+bloomfield-auctions -> 2 pages saved (ok)
+GET https://rosss.com/robots.txt -> 200 (1080 bytes)
+robots.txt allows https://rosss.com/
+GET https://rosss.com/ -> 200 (58967 bytes)
+robots.txt allows https://rosss.com/upcoming-auctions/
+GET https://rosss.com/upcoming-auctions/ -> 200 (41779 bytes)
+robots.txt allows https://rosss.com/auction/the-basement-auction/1095/
+GET https://rosss.com/auction/the-basement-auction/1095/ -> 200 (149021 bytes)
+robots.txt allows https://rosss.com/irish-art/notifications/
+GET https://rosss.com/irish-art/notifications/ -> 200 (32192 bytes)
+robots.txt allows https://rosss.com/auction/irish-paintings/1114/
+GET https://rosss.com/auction/irish-paintings/1114/ -> 200 (171442 bytes)
+robots.txt allows https://rosss.com/irish-art-news/lot-95-cattle-grazing-by-joseph-hynes/1251/
+GET https://rosss.com/irish-art-news/lot-95-cattle-grazing-by-joseph-hynes/1251/ -> 200 (41564 bytes)
+robots.txt allows https://rosss.com/lot-details/jade-bangle-in-box/415338/
+GET https://rosss.com/lot-details/jade-bangle-in-box/415338/ -> 200 (71254 bytes)
+robots.txt allows https://rosss.com/lot-details/semi-precious-green-bracelet/415449/
+GET https://rosss.com/lot-details/semi-precious-green-bracelet/415449/ -> 200 (70725 bytes)
+ross-s-auctioneers -> 8 pages saved (ok)
