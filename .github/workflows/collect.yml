@@ -119,12 +119,12 @@ jobs:
       - name: Build the app
         if: github.event_name != 'workflow_dispatch' || (!inputs.probe && !inputs.probe_deep)
         run: python3 app/build.py
-      - name: Save data/lots.json if it changed
+      - name: Save data/lots.json and data/rejected.json if changed
         if: github.event_name != 'workflow_dispatch' || (!inputs.probe && !inputs.probe_deep)
         run: |
           git config user.name "arts-finder-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/lots.json
+          git add data/lots.json data/rejected.json
           if git diff --cached --quiet; then
             echo "No change in lots.json"
           else

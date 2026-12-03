@@ -318,6 +318,11 @@ def apply_content_policy(lot, house):
     return dict(lot, image_url=None) if policy == "text_only" else lot
 
 
+def lot_id(house, sale, lot_number):
+    """SPEC lot id: <house_id>-<sale_id>-<lot_number>."""
+    return "-".join(_slug(p) for p in (house["id"], sale.get("id"), lot_number))
+
+
 def tag(raw_lot, house, sale, collected_at=None):
     """Raw catalogue lot -> SPEC Lot dict. Raises ValueError if lot_number/title/lot_url/sale date are unusable."""
     lot_number = clean_text(raw_lot.get("lot_number"))
@@ -358,7 +363,7 @@ def tag(raw_lot, house, sale, collected_at=None):
         low, high = parse_estimate(raw_lot.get("estimate_text"))
 
     lot = {
-        "id": "-".join(_slug(p) for p in (house["id"], sale.get("id"), lot_number)),
+        "id": lot_id(house, sale, lot_number),
         "house_id": house["id"],
         "sale_title": clean_text(sale.get("title")),
         "sale_date": sale_date,
