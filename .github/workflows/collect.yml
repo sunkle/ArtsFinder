@@ -2,8 +2,7 @@ name: Collect lots and publish
 
 on:
   schedule:
-    # 01:17 and 02:17 UTC; the gate job lets only the one that is 02:17 in the UK through.
-    - cron: "17 1 * * *"
+    # Once a day at 02:17 UTC. GitHub often starts scheduled runs hours late, so there is no time-of-day check.
     - cron: "17 2 * * *"
   workflow_dispatch:
     inputs:
@@ -30,23 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  gate:
-    runs-on: ubuntu-latest
-    outputs:
-      go: ${{ steps.check.outputs.go }}
-    steps:
-      - id: check
-        run: |
-          hour=$(TZ=Europe/London date +%H)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$hour" = "02" ]; then
-            echo "go=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "go=false" >> "$GITHUB_OUTPUT"
-          fi
-
   collect:
-    needs: gate
-    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -136,14 +119,16 @@ jobs:
       - name: Build the app
         if: github.event_name != 'workflow_dispatch' || (!inputs.probe && !inputs.probe_deep)
         run: python3 app/build.py
-      - name: Save data/lots.json if it changed
+      - name: Save data/lots.json and data/rejected.json if changed
         if: github.event_name != 'workflow_dispatch' || (!inputs.probe && !inputs.probe_deep)
         run: |
           git config user.name "arts-finder-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/lots.json
+          # rejected.json is written only by a real collection: absent on a diagnose run before the first one
+          if [ -f data/rejected.json ]; then git add data/rejected.json; fi
           if git diff --cached --quiet; then
-            echo "No change in lots.json"
+            echo "No change in data/"
           else
             git commit -m "Update lots.json"
             git pull --rebase

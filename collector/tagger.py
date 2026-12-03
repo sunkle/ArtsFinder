@@ -27,6 +27,9 @@ class NotArt(ValueError):
 
 
 _NON_ART = re.compile(r"\b(?:" + "|".join(map(re.escape, RULES["non_art_words"])) + r")(?:e?s)?\b", re.I)
+# Whole words (plural allowed: 'oil' and 'oils', not 'oiled'); a word ending in '*' is a word start ('watercol*').
+_ART_SIGNAL = re.compile(r"\b(?:" + "|".join(re.escape(w[:-1]) if w.endswith("*") else re.escape(w) + r"(?:e?s)?\b"
+                                              for w in RULES["art_signal_words"]) + r")", re.I)
 _SCULPTURE_WORDS = re.compile(r"\b(?:" + "|".join(map(re.escape, RULES["sculpture_words"])) + r")\b", re.I)
 _ART_TYPES = ("Painting", "Work on paper", "Print", "Photograph")
 
@@ -95,6 +98,18 @@ _ANON = re.compile(r"unknown|anonymous|\bschool\b|\bartist$", re.I)
 # "JOHN PIPER (1903-1992)" at the start of a description, when no artist field was given.
 _ARTIST_LEAD = re.compile(r"^\s*((?i:" + _PREFIX_WORDS + r")\s+)?([A-Z][A-Z'’.\- ]{2,}[A-Z.])\s*(\([^)]*\d{4}[^)]*\))")
 _YEAR = r"(1[2-9]\d\d|20\d\d)"
+_LIFE_DATES = re.compile(r"\b" + _YEAR + r"\s*[-–]\s*" + _YEAR + r"\b|\bb\.?\s*" + _YEAR + r"\b", re.I)
+
+
+def headline_is_non_art(headline):
+    """True if a listing headline alone clearly shows a non-art lot, so its lot page need not be fetched.
+    Same word check as the tagger. A headline cut short (~45 characters) can hide the medium, so a headline
+    that names artist life dates ('Name, 1860-1942, ...'), an attribution or school ('Manner of ...', 'English
+    School') or an art word (rules.json art_signal_words: signed, still life, watercol...) is never skipped here."""
+    h = headline or ""
+    if _LIFE_DATES.search(h) or _PREFIX.search(h) or _ANON.search(h) or _ART_SIGNAL.search(h):
+        return False
+    return is_non_art(classify(headline)[0], headline, None, headline)
 
 
 def clean_text(s):
@@ -308,6 +323,11 @@ def apply_content_policy(lot, house):
     return dict(lot, image_url=None) if policy == "text_only" else lot
 
 
+def lot_id(house, sale, lot_number):
+    """SPEC lot id: <house_id>-<sale_id>-<lot_number>."""
+    return "-".join(_slug(p) for p in (house["id"], sale.get("id"), lot_number))
+
+
 def tag(raw_lot, house, sale, collected_at=None):
     """Raw catalogue lot -> SPEC Lot dict. Raises ValueError if lot_number/title/lot_url/sale date are unusable."""
     lot_number = clean_text(raw_lot.get("lot_number"))
@@ -348,7 +368,7 @@ def tag(raw_lot, house, sale, collected_at=None):
         low, high = parse_estimate(raw_lot.get("estimate_text"))
 
     lot = {
-        "id": "-".join(_slug(p) for p in (house["id"], sale.get("id"), lot_number)),
+        "id": lot_id(house, sale, lot_number),
         "house_id": house["id"],
         "sale_title": clean_text(sale.get("title")),
         "sale_date": sale_date,

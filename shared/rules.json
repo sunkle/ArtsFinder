@@ -1,5 +1,5 @@
 {
-  "_note": "ONE definition of the 'not an original work' rule and the 'not art' rule. Read by collector/tagger.py; the app embeds the same file via app/build.py.",
+  "_note": "art_signal_words: a headline with one is never pre-skipped; whole words (plural allowed), but a word ending in * is a word START (watercol* matches watercolour and a headline cut off at watercol). ONE definition of the 'not an original work' rule and the 'not art' rule. Read by collector/tagger.py; the app embeds the same file via app/build.py.",
   "after_note": "After",
   "hidden_types": ["Print"],
   "title_words": ["reproduction", "poster", "print", "prints", "printed", "giclee", "giclée", "after"],
@@ -10,5 +10,7 @@
                     "sideboard", "wardrobe", "bookcase", "desk", "commode", "chest", "clock", "barometer", "lamp", "mirror", "rug", "carpet",
                     "silver", "silver plate", "plated", "salver", "coffee pot", "tin", "biscuit tin", "record", "vinyl", "lp", "programme", "program",
                     "memorabilia", "autograph", "trophy", "spoon", "fork", "flatware", "tea set", "dinner service", "cigarette case", "snuff box"],
+  "art_signal_words": ["signed", "still life", "portrait", "miniature", "study", "scene", "painting", "watercol*", "oil", "gouache", "pastel",
+                       "etching", "print", "drawing", "sketch", "lithograph", "engraving"],
   "sculpture_words": ["sculpture", "maquette", "sculpted"]
 }

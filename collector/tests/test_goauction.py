@@ -229,7 +229,7 @@ class EndToEndTests(unittest.TestCase):
         adapter = GoAuctionAdapter(fetcher)
         adapter.previous_lots = [self.stored("9001", "1"), self.stored("9002", "2")]
         lots = adapter.list_lots(HOUSE, {"id": "566", "url": SALE_URL})
-        self.assertEqual(adapter.stats, {"new": 1, "reused": 2, "deferred": 0})
+        self.assertEqual(adapter.stats, {"new": 1, "reused": 2, "deferred": 0, "skipped_known_non_art": 0})
         self.assertNotIn(LOT1, fetcher.calls)
         self.assertIn(LOT49, fetcher.calls)
         self.assertEqual([("_stored" in l) for l in lots], [True, True, False])
@@ -238,7 +238,7 @@ class EndToEndTests(unittest.TestCase):
         fetcher = FakeFetcher(self.pages())
         adapter = GoAuctionAdapter(fetcher)
         lots = adapter.list_lots(dict(HOUSE, max_new_lot_pages=1), {"id": "566", "url": SALE_URL})
-        self.assertEqual(adapter.stats, {"new": 1, "reused": 0, "deferred": 2})
+        self.assertEqual(adapter.stats, {"new": 1, "reused": 0, "deferred": 2, "skipped_known_non_art": 0})
         self.assertEqual(len(lots), 1)
         self.assertEqual([c for c in fetcher.calls if "/auction/lot/" in c], [LOT1])
 
@@ -246,7 +246,7 @@ class EndToEndTests(unittest.TestCase):
         adapter = GoAuctionAdapter(FakeFetcher(self.pages()))
         adapter.previous_lots = [self.stored("9001", "1")]
         adapter.list_lots(dict(HOUSE, max_new_lot_pages=1), {"id": "566", "url": SALE_URL})
-        self.assertEqual(adapter.stats, {"new": 1, "reused": 1, "deferred": 1})
+        self.assertEqual(adapter.stats, {"new": 1, "reused": 1, "deferred": 1, "skipped_known_non_art": 0})
 
     def test_listing_estimate_is_picked_up(self):
         html = ('<ul><li><a href="/auction/lot/lot-3---a/?lot=9003&au=566">Lot 3 Boats</a>'

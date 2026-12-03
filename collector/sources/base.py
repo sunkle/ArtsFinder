@@ -26,14 +26,19 @@ ART_SALE = (r"\b(art|arts|artists?|paintings?|pictures?|prints?|drawings?|waterc
 
 
 def sale_wanted(house, *texts):
-    """True if the sale (title and any summary text) passes the house's sale_include / sale_exclude."""
+    """True if the sale (title and any summary text) is wanted.
+    A house with sale_include_extra and no sale_include of its own (e.g. Gorringe's) takes the shared ART_SALE words
+    as sure: 'Fine Art & Jewels' is wanted although 'jewel' is in sale_exclude. There sale_exclude only vetoes a
+    sale that matched through sale_include_extra alone ('Jewels | House & Garden Sales').
+    For every other house sale_exclude beats everything: a custom sale_include has broad words ('fine') and other
+    houses use sale_exclude to drop a sale that does have an art word ('The British Comedy Auction')."""
     text = " ".join(t for t in texts if t)
-    include = house.get("sale_include") or ART_SALE
-    if house.get("sale_include_extra"):  # keep the shared art words and add house-specific ones (e.g. "monthly")
-        include += "|" + house["sale_include_extra"]
-    include = re.compile(include, re.I)
-    exclude = house.get("sale_exclude")
-    ok = bool(include.search(text)) and not (exclude and re.search(exclude, text, re.I))
+    hit = lambda rx: bool(rx and re.search(rx, text, re.I))  # noqa: E731
+    exclude, extra, custom = house.get("sale_exclude"), house.get("sale_include_extra"), house.get("sale_include")
+    if extra and not custom:
+        ok = hit(ART_SALE) or (hit(extra) and not hit(exclude))
+    else:
+        ok = hit("|".join(filter(None, (custom, extra))) or ART_SALE) and not hit(exclude)
     if not ok:
         log.info("%s: skipping sale %r (does not look like art)", house["id"], text[:80])
     return ok
@@ -41,13 +46,15 @@ def sale_wanted(house, *texts):
 
 class Adapter:
     previous_lots = ()   # this house's lots from the last data/lots.json (set by run.py) for incremental runs
+    known_non_art = frozenset()  # lot URLs rejected as not art on earlier nights (set by run.py): never fetched again
     diagnose_dir = None  # set by run.py --diagnose: a folder to save sample pages in (and keep the run small)
 
     def __init__(self, fetcher):
         self.fetcher = fetcher
         self._snapshots = set()
         self._diag_fetches = 0
-        self.stats = {"new": 0, "reused": 0, "deferred": 0}  # lot pages fetched / taken from last run / postponed
+        self.stats = {"new": 0, "reused": 0, "deferred": 0, "skipped_known_non_art": 0}
+        # lot pages fetched / taken from last run / postponed / not fetched because rejected as non-art before
 
     @property
     def diagnosing(self):
@@ -164,7 +171,8 @@ class Adapter:
         refs: [{"id": platform lot key, "url", "lot_number", "title", optional "estimate_text"}] in page order.
         key_of(stored lot) -> the platform key of a lot already in last night's data/lots.json.
         parse_lot(html, url, house) -> raw_lot dict.
-        A known lot is reused without a request. A new one costs one request, up to house["max_new_lot_pages"]
+        A known lot is reused without a request, and a lot rejected as non-art on an earlier night is skipped
+        without one (self.known_non_art, lot URLs). A new one costs one request, up to house["max_new_lot_pages"]
         (default 150) per run across all sales; the rest wait for the next night."""
         cap = 2 if self.diagnosing else cap
         budget = house.get("max_new_lot_pages", DEFAULT_NEW_LOT_PAGES)
@@ -177,6 +185,9 @@ class Adapter:
                 lots.append({"lot_number": stored["lot_number"], "title": stored["title"], "lot_url": ref["url"],
                              "estimate_text": ref.get("estimate_text"), "_stored": stored,
                              "_listing_title": ref["title"]})
+                continue
+            if ref["url"] in self.known_non_art and not self.diagnosing:
+                self.stats["skipped_known_non_art"] += 1
                 continue
             if self.stats["new"] >= budget:
                 self.stats["deferred"] += 1

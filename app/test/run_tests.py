@@ -167,6 +167,11 @@ with sync_playwright() as p:
     check("multi-day sale still running is shown, ended one hidden", sorted(titles(pg)) == ["Lot 1", "Lot 3"])
     pg.uncheck("text=Hide past auctions")
     check("ended sale says it has passed, running one does not", pg.locator("#grid .card:has-text('Lot 2') .past").count() == 1 and pg.locator("#grid .card:has-text('Lot 1') .past").count() == 0)
+    # no lots at all: says when the data was last checked, in UK time
+    none = {"generated_at": "2026-12-03T02:17:00Z", "schema_version": 1, "houses": [], "lots": []}
+    none_path = Path(TMP.name) / "none.json"; none_path.write_text(json.dumps(none))
+    pg = b.new_context().new_page(); pg.goto((build_to(none_path, "none") / "index.html").as_uri()); pg.wait_for_selector("#grid .empty")
+    check("no lots: says when last checked", "No upcoming lots right now. Last checked 3 Dec 2026, 02:17." in pg.inner_text("#grid"))
     # build outputs: noindex, robots.txt, versioned service worker
     html = (DIST / "index.html").read_text(encoding="utf-8")
     sw = (DIST / "sw.js").read_text(encoding="utf-8")
