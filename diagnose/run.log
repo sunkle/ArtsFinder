@@ -1,0 +1,48 @@
+GET https://auctions.hansonsauctioneers.co.uk/robots.txt -> 200 (379 bytes)
+robots.txt allows https://auctions.hansonsauctioneers.co.uk/auctions/
+GET https://auctions.hansonsauctioneers.co.uk/auctions/ -> 200 (130170 bytes)
+hansons: skipping sale 'Hertfordshire - Fine Jewellery, Watches, Silver & Objects of Virtue, followed by' (does not look like art)
+hansons: skipping sale 'The Cornwall Fine Jewellery, Watches and Silver Auction.' (does not look like art)
+hansons: skipping sale 'December Music Sale' (does not look like art)
+hansons: skipping sale 'The Derbyshire Christmas Diecast, Model Railway and Collectable Toys Auction' (does not look like art)
+hansons: skipping sale 'Royston Hertfordshire - February Jewellery & Watches, Silver, and Antiques.' (does not look like art)
+hansons: skipping sale 'Royston Hertfordshire - March Collectors Sale including Coins, Stamps, Militaria' (does not look like art)
+hansons: found 2 sale links
+robots.txt allows https://auctions.hansonsauctioneers.co.uk/catalogue/f220ad5ef768ace9ba3667df7d808a51/a4ea5662dfdd714dd24e999c0ecc040d/two-day-christmas-derbyshire-fine-art-sale-to-include-the-c/
+GET https://auctions.hansonsauctioneers.co.uk/catalogue/f220ad5ef768ace9ba3667df7d808a51/a4ea5662dfdd714dd24e999c0ecc040d/two-day-christmas-derbyshire-fine-art-sale-to-include-the-c/ -> 200 (46177 bytes)
+hansons: no lots in https://auctions.hansonsauctioneers.co.uk/catalogue/f220ad5ef768ace9ba3667df7d808a51/a4ea5662dfdd714dd24e999c0ecc040d/two-day-christmas-derbyshire-fine-art-sale-to-include-the-c/: lots loaded by script (the page's lot list is filled in by auction_catalogue.js from the site's own search endpoint, which we do not use: RULES.md); nothing to read in the HTML
+robots.txt allows https://auctions.hansonsauctioneers.co.uk/catalogue/f220ad5ef768ace9ba3667df7d808a51/d4bcb8975434d2db3c9794c53cafda07/two-day-christmas-derbyshire-fine-art-sale-to-include-the-c/
+GET https://auctions.hansonsauctioneers.co.uk/catalogue/f220ad5ef768ace9ba3667df7d808a51/d4bcb8975434d2db3c9794c53cafda07/two-day-christmas-derbyshire-fine-art-sale-to-include-the-c/ -> 200 (46177 bytes)
+hansons: no lots in https://auctions.hansonsauctioneers.co.uk/catalogue/f220ad5ef768ace9ba3667df7d808a51/d4bcb8975434d2db3c9794c53cafda07/two-day-christmas-derbyshire-fine-art-sale-to-include-the-c/: lots loaded by script (the page's lot list is filled in by auction_catalogue.js from the site's own search endpoint, which we do not use: RULES.md); nothing to read in the HTML
+hansons: sale f220ad5ef7 (https://auctions.hansonsauctioneers.co.uk/catalogue/f220ad5ef768ace9ba3667df7d808a51/a4ea5662dfdd714dd24e999c0ecc040d/two-day-christmas-derbyshire-fine-art-sale-to-include-the-c/): 0 lot links
+robots.txt allows https://auctions.hansonsauctioneers.co.uk/catalogue/85fbb129bbdac394f54c4ecd922d81e6/a4ea5662dfdd714dd24e999c0ecc040d/hertfordshire-royston-a-timed-sale-of-antique-furniture/
+GET https://auctions.hansonsauctioneers.co.uk/catalogue/85fbb129bbdac394f54c4ecd922d81e6/a4ea5662dfdd714dd24e999c0ecc040d/hertfordshire-royston-a-timed-sale-of-antique-furniture/ -> 200 (46144 bytes)
+hansons: no lots in https://auctions.hansonsauctioneers.co.uk/catalogue/85fbb129bbdac394f54c4ecd922d81e6/a4ea5662dfdd714dd24e999c0ecc040d/hertfordshire-royston-a-timed-sale-of-antique-furniture/: lots loaded by script (the page's lot list is filled in by auction_catalogue.js from the site's own search endpoint, which we do not use: RULES.md); nothing to read in the HTML
+hansons: sale 85fbb129bb (https://auctions.hansonsauctioneers.co.uk/catalogue/85fbb129bbdac394f54c4ecd922d81e6/a4ea5662dfdd714dd24e999c0ecc040d/hertfordshire-royston-a-timed-sale-of-antique-furniture/): 0 lot links
+hansons: 2 sale links, 0 lot links in total
+hansons: lot pages: 0 new, 0 reused, 0 deferred to later runs, 0 skipped (known non-art)
+hansons: 0 lots, 0 rejected (nothing found: keeping previous lots)
+GET https://www.gorringes.co.uk/robots.txt -> 200 (2259 bytes)
+robots.txt allows https://www.gorringes.co.uk/calendar
+GET https://www.gorringes.co.uk/calendar -> 200 (147309 bytes)
+gorringes: skipping sale 'December Jewels | House & Garden Sales' (does not look like art)
+gorringes: skipping sale 'Books & Manuscripts' (does not look like art)
+gorringes: skipping sale 'Fine Jewellery, Silver & Watches' (does not look like art)
+gorringes: skipping sale 'House & Garden Sale | Militaria & Medals' (does not look like art)
+gorringes: skipping sale 'Fine Wine & Spirits' (does not look like art)
+gorringes: found 5 sale links
+GET https://auction.gorringes.co.uk/robots.txt -> HTTP 404 (attempt 1)
+robots.txt allows https://auction.gorringes.co.uk/auction-catalog/071226
+GET https://auction.gorringes.co.uk/auction-catalog/071226 -> 200 (67959 bytes)
+robots.txt allows https://auction.gorringes.co.uk/asp/searchresults.asp?st=D&sale_no=071226&pg=1
+GET https://auction.gorringes.co.uk/asp/searchresults.asp?st=D&sale_no=071226&pg=1 -> 200 (67959 bytes)
+gorringes: 071226: 1 of 20 listed lots look like non-art by headline, skipped unread
+robots.txt allows https://auction.gorringes.co.uk/auction-lot-detail/Ten-N-gauge-railway-items-by-Peco,-Graham-Farish,-Fleischman&salelot=071226++1001+&refno=90219363
+GET https://auction.gorringes.co.uk/auction-lot-detail/Ten-N-gauge-railway-items-by-Peco,-Graham-Farish,-Fleischman&salelot=071226++1001+&refno=90219363 -> 200 (30489 bytes)
+robots.txt allows https://auction.gorringes.co.uk/auction-lot-detail/Three-boxed-Fleischmann-Piccolo-N-gauge-German-DB-locomotive&salelot=071226++1002+&refno=90215390
+GET https://auction.gorringes.co.uk/auction-lot-detail/Three-boxed-Fleischmann-Piccolo-N-gauge-German-DB-locomotive&salelot=071226++1002+&refno=90215390 -> 200 (29488 bytes)
+gorringes: sale 071226 (https://auction.gorringes.co.uk/auction-catalog/071226): 2 lot links
+gorringes: 5 sale links, 2 lot links in total
+gorringes: lot pages: 2 new, 0 reused, 0 deferred to later runs, 0 skipped (known non-art)
+gorringes: 0 lots, 2 rejected (nothing found: keeping previous lots)
+Diagnose run: sample pages saved under /home/runner/work/ArtsFinder/ArtsFinder/diagnose; no data written
