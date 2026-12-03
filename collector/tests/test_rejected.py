@@ -16,6 +16,7 @@ PAGES = {
     URL.format(1): "oil",         # an art lot
     URL.format(2): "table",       # NotArt
     URL.format(3): "bad",         # fails validation (ValueError): must be retried, not remembered
+    URL.format(4): "blank",       # the reader finds nothing (changed page): NotArt from the headline alone, not remembered
 }
 
 
@@ -24,11 +25,13 @@ class FakeAdapter(Adapter):
         return [SALE]
 
     def list_lots(self, house, sale):
-        refs = [{"id": str(n), "url": URL.format(n), "lot_number": str(n), "title": "t"} for n in (1, 2, 3)]
+        refs = [{"id": str(n), "url": URL.format(n), "lot_number": str(n), "title": "t"} for n in (1, 2, 3, 4)]
         return self.fetch_lots(house, refs, lambda lot: None, self.parse_lot)
 
     @staticmethod
     def parse_lot(html, url, house):
+        if html == "blank":
+            return {"lot_url": url}
         if html == "table":
             return {"lot_url": url, "title": "Victorian silver ring", "medium_detail": "silver"}
         return {"lot_url": url, "title": "Harbour", "artist_text": "John Piper (1903-1992)", "medium_detail": "oil on canvas"}
@@ -64,7 +67,7 @@ class RejectedTests(unittest.TestCase):
 
     def test_a_not_art_lot_is_not_fetched_again_and_a_value_error_is_retried(self):
         first = self.go()
-        self.assertEqual(sorted(first), sorted(URL.format(n) for n in (1, 2, 3)))
+        self.assertEqual(sorted(first), sorted(URL.format(n) for n in (1, 2, 3, 4)))
         entries = self.stored()["lots"]
         self.assertEqual([(e["url"], e["house_id"], e["last_day"]) for e in entries],
                          [(URL.format(2), HOUSE["id"], "2099-01-06")])  # only NotArt; ids, URLs, dates only
@@ -72,6 +75,7 @@ class RejectedTests(unittest.TestCase):
         second = self.go()
         self.assertNotIn(URL.format(2), second)
         self.assertIn(URL.format(3), second)
+        self.assertIn(URL.format(4), second)  # a page the reader could not read is never remembered
 
     def test_an_expired_entry_is_dropped(self):
         with open(self.rejected, "w") as f:

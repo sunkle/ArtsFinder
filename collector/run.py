@@ -54,12 +54,13 @@ def reuse_stored(stored, raw, sale, house=None):
 def collect_house(house, fetcher, today, now, diagnose_dir=None, previous=(), non_art=None):
     """Run one house. Returns (lots, rejected_count). Raises on adapter/network failure.
     non_art: this house's remembered NotArt entries (list, see rejected.json); their URLs are not fetched again and
-    lots rejected as NotArt tonight are appended to it. ValueError rejections are never remembered."""
+    lots rejected as NotArt tonight are appended to it, if their lot page gave text (description or medium).
+    ValueError rejections are never remembered."""
     non_art = [] if non_art is None else non_art
     adapter = get_adapter(house["adapter"])(fetcher)
     adapter.diagnose_dir = diagnose_dir
     adapter.previous_lots = [l for l in previous if l.get("house_id") == house["id"]]
-    adapter.known_non_art = {e["url"] for e in non_art}
+    adapter.known_non_art = {e.get("url") for e in non_art} - {None}
     lots, rejected = [], 0
     sales = list(adapter.list_sales(house))
     log.info("%s: found %d sale links", house["id"], len(sales))
@@ -83,7 +84,10 @@ def collect_house(house, fetcher, today, now, diagnose_dir=None, previous=(), no
             except NotArt as err:
                 rejected += 1
                 log.debug("%s: skipped: %s", house["id"], err)
-                if not diagnose_dir and raw.get("lot_url") and raw.get("lot_number"):
+                # Remember it only when the lot page itself gave text: a reader that finds nothing on a changed page
+                # leaves just the listing headline, which must not block the lot until its sale ends.
+                if not diagnose_dir and raw.get("lot_url") and raw.get("lot_number") and (
+                        raw.get("description") or raw.get("medium_detail")):
                     non_art.append({"id": lot_id(house, sale, clean_text(raw["lot_number"])), "house_id": house["id"],
                                     "url": clean_text(raw["lot_url"]),
                                     "last_day": resolve_end(sale["date"], sale.get("end_date")) or sale["date"]})
