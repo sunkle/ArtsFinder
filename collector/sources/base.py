@@ -26,14 +26,19 @@ ART_SALE = (r"\b(art|arts|artists?|paintings?|pictures?|prints?|drawings?|waterc
 
 
 def sale_wanted(house, *texts):
-    """True if the sale (title and any summary text) passes the house's sale_include / sale_exclude."""
+    """True if the sale (title and any summary text) is wanted.
+    A house with sale_include_extra and no sale_include of its own (e.g. Gorringe's) takes the shared ART_SALE words
+    as sure: 'Fine Art & Jewels' is wanted although 'jewel' is in sale_exclude. There sale_exclude only vetoes a
+    sale that matched through sale_include_extra alone ('Jewels | House & Garden Sales').
+    For every other house sale_exclude beats everything: a custom sale_include has broad words ('fine') and other
+    houses use sale_exclude to drop a sale that does have an art word ('The British Comedy Auction')."""
     text = " ".join(t for t in texts if t)
-    include = house.get("sale_include") or ART_SALE
-    if house.get("sale_include_extra"):  # keep the shared art words and add house-specific ones (e.g. "monthly")
-        include += "|" + house["sale_include_extra"]
-    include = re.compile(include, re.I)
-    exclude = house.get("sale_exclude")
-    ok = bool(include.search(text)) and not (exclude and re.search(exclude, text, re.I))
+    hit = lambda rx: bool(rx and re.search(rx, text, re.I))  # noqa: E731
+    exclude, extra, custom = house.get("sale_exclude"), house.get("sale_include_extra"), house.get("sale_include")
+    if extra and not custom:
+        ok = hit(ART_SALE) or (hit(extra) and not hit(exclude))
+    else:
+        ok = hit("|".join(filter(None, (custom, extra))) or ART_SALE) and not hit(exclude)
     if not ok:
         log.info("%s: skipping sale %r (does not look like art)", house["id"], text[:80])
     return ok

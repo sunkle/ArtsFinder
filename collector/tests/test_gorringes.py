@@ -102,6 +102,21 @@ class SaleWantedTests(unittest.TestCase):  # REAL calendar page of 2 Dec 2026, r
         self.assertFalse(wanted("Books & Manuscripts"))
         self.assertFalse(wanted("Fine Jewellery, Silver & Watches"))
 
+    def test_core_art_word_beats_the_exclude_but_extra_only_matches_do_not(self):
+        wanted = lambda t: sale_wanted(self.house, t)  # noqa: E731
+        self.assertTrue(wanted("Fine Art & Jewels"))
+        self.assertTrue(wanted("Illustrated Books & Art"))
+        self.assertFalse(wanted("Fine Wine & Spirits"))
+
+    def test_house_with_own_include_keeps_exclude_first(self):
+        house = {"id": "x", "sale_include": r"\b(fine|art)\b", "sale_exclude": r"\bwines?\b"}
+        self.assertTrue(sale_wanted(house, "Fine Art"))
+        self.assertFalse(sale_wanted(house, "Fine Wine"))
+        self.assertTrue(sale_wanted(dict(house, sale_include_extra="monthly"), "Monthly Sale"))
+        plain = {"id": "y", "sale_exclude": "comedy"}  # no extra: exclude still beats a core art word
+        self.assertFalse(sale_wanted(plain, "British Comedy Auction"))
+        self.assertTrue(sale_wanted(plain, "British Art"))
+
     def test_real_calendar_of_2_dec(self):
         sales = GorringesAdapter(FakeFetcher({CAL: fixture("calendar_021226.html")})).list_sales(dict(self.house, max_calendar_pages=1))
         self.assertEqual([s["title"] for s in sales],

@@ -1,6 +1,6 @@
 import unittest
 
-from collector.tagger import (AFTER_NOTE, apply_content_policy, RULES, classify, is_reproduction, clean_text, parse_artist, parse_dimensions, parse_estimate, parse_year, tag, NotArt)
+from collector.tagger import (headline_is_non_art, AFTER_NOTE, apply_content_policy, RULES, classify, is_reproduction, clean_text, parse_artist, parse_dimensions, parse_estimate, parse_year, tag, NotArt)
 from collector.validate import validate_lot
 
 HOUSE = {"id": "lays"}
@@ -231,6 +231,25 @@ class NonArtTests(unittest.TestCase):
 
     def test_keyword_list_is_in_the_shared_rules_file(self):
         self.assertIn("jewellery", RULES["non_art_words"])
+
+
+class HeadlinePreFilterTests(unittest.TestCase):
+    KEEP = ["English School, 19th century, The Silver Tha", "Continental School, Still life, jug and bowl o",
+            "Indistinctly signed, Still life of a vase of fl", "Manner of John Constable, The Clock House, Eas",
+            "Attributed to Alfred Wallis, ship and lamp", "John Smith, Ring of Brodgar, Orkney, watercol",
+            "A portrait miniature of a lady, in silver fram", "A gilt framed mirror painting on glass",
+            "A pair of gilt framed mirrors and a watercolo", "Pair of Staffordshire figures"]
+    SKIP = ["A Victorian mahogany chest of drawers", "A pair of silver candlesticks", "An 18ct gold diamond ring",
+            "A Georgian longcase clock", "A Persian rug", "A gilt framed wall mirror", "A gentleman's wristwatch",
+            "A collection of LP records"]
+
+    def test_art_headlines_are_kept_and_plain_objects_skipped(self):
+        for h in self.KEEP:
+            with self.subTest(h):
+                self.assertFalse(headline_is_non_art(h))
+        for h in self.SKIP:
+            with self.subTest(h):
+                self.assertTrue(headline_is_non_art(h))
 
 
 class TagTests(unittest.TestCase):

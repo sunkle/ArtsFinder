@@ -27,6 +27,7 @@ class NotArt(ValueError):
 
 
 _NON_ART = re.compile(r"\b(?:" + "|".join(map(re.escape, RULES["non_art_words"])) + r")(?:e?s)?\b", re.I)
+_ART_SIGNAL = re.compile(r"\b(?:" + "|".join(map(re.escape, RULES["art_signal_words"])) + r")", re.I)  # word starts: watercol...
 _SCULPTURE_WORDS = re.compile(r"\b(?:" + "|".join(map(re.escape, RULES["sculpture_words"])) + r")\b", re.I)
 _ART_TYPES = ("Painting", "Work on paper", "Print", "Photograph")
 
@@ -101,8 +102,10 @@ _LIFE_DATES = re.compile(r"\b" + _YEAR + r"\s*[-–]\s*" + _YEAR + r"\b|\bb\.?\s
 def headline_is_non_art(headline):
     """True if a listing headline alone clearly shows a non-art lot, so its lot page need not be fetched.
     Same word check as the tagger. A headline cut short (~45 characters) can hide the medium, so a headline
-    that names artist life dates ('Name, 1860-1942, ...') is never skipped here (a dated artist's pot stays)."""
-    if _LIFE_DATES.search(headline or ""):
+    that names artist life dates ('Name, 1860-1942, ...'), an attribution or school ('Manner of ...', 'English
+    School') or an art word (rules.json art_signal_words: signed, still life, watercol...) is never skipped here."""
+    h = headline or ""
+    if _LIFE_DATES.search(h) or _PREFIX.search(h) or _ANON.search(h) or _ART_SIGNAL.search(h):
         return False
     return is_non_art(classify(headline)[0], headline, None, headline)
 
