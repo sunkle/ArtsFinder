@@ -17,6 +17,9 @@ VERIFIED (real pages)
               artist (French, 1857-1912) / title / description lines ... / £400-600. The picture is the
               a.zoomme link (/full/...); the <img src> uses backslashes and must not be used.
 
+Lots: a listing headline that clearly shows a non-art lot (tagger.headline_is_non_art) is skipped without a lot-page
+request; the lot page's own NotArt check still runs for the rest.
+
 houses.json options:
   calendar_urls       default [<website>/calendar]
   max_calendar_pages  calendar pages to read (default 4)
@@ -28,6 +31,7 @@ import logging
 import re
 from urllib.parse import unquote, unquote_plus
 
+from ..tagger import headline_is_non_art
 from .base import Adapter, sale_wanted
 from .htmlutil import ancestors, clean_url, first_estimate, page_links, parse, parse_date_range
 
@@ -120,6 +124,12 @@ class GorringesAdapter(Adapter):
             return refs, more
 
         refs = self.crawl_pages(house, first, parse_page)
+        # General sales (House & Garden) hold mostly furniture, silver and the like: a headline that clearly shows
+        # a non-art lot is dropped here, before it costs a lot-page request. Unclear headlines still get their page.
+        art_refs = [r for r in refs if not headline_is_non_art(r["title"])]
+        log.info("gorringes: %s: %d of %d listed lots look like non-art by headline, skipped unread",
+                 code, len(refs) - len(art_refs), len(refs))
+        refs = art_refs
         return self.fetch_lots(house, refs, lambda lot: self._refno(lot.get("lot_url")), self.parse_lot)
 
     @staticmethod

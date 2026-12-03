@@ -95,6 +95,16 @@ _ANON = re.compile(r"unknown|anonymous|\bschool\b|\bartist$", re.I)
 # "JOHN PIPER (1903-1992)" at the start of a description, when no artist field was given.
 _ARTIST_LEAD = re.compile(r"^\s*((?i:" + _PREFIX_WORDS + r")\s+)?([A-Z][A-Z'’.\- ]{2,}[A-Z.])\s*(\([^)]*\d{4}[^)]*\))")
 _YEAR = r"(1[2-9]\d\d|20\d\d)"
+_LIFE_DATES = re.compile(r"\b" + _YEAR + r"\s*[-–]\s*" + _YEAR + r"\b|\bb\.?\s*" + _YEAR + r"\b", re.I)
+
+
+def headline_is_non_art(headline):
+    """True if a listing headline alone clearly shows a non-art lot, so its lot page need not be fetched.
+    Same word check as the tagger. A headline cut short (~45 characters) can hide the medium, so a headline
+    that names artist life dates ('Name, 1860-1942, ...') is never skipped here (a dated artist's pot stays)."""
+    if _LIFE_DATES.search(headline or ""):
+        return False
+    return is_non_art(classify(headline)[0], headline, None, headline)
 
 
 def clean_text(s):

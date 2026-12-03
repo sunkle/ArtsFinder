@@ -1,12 +1,13 @@
 """Tests for the Gorringe's adapter. Calendar, catalogue listing and lot page tests use trimmed copies of real
 pages (fixtures/gorringes/, diagnose run of 25 Nov 2026); the listing is also checked against the 11 lots collected
-by hand in data/lots.json. Only the second listing page is derived (the first page with other lot numbers)."""
+by hand (fixtures/gorringes/hand_collected_lots.json; tests never read data/lots.json). Only the second listing page is derived (the first page with other lot numbers)."""
 import json
 import os
 import re
 import unittest
 
 from collector.sources import get_adapter
+from collector.sources.base import sale_wanted
 from collector.sources.gorringes import GorringesAdapter
 from collector.tagger import parse_estimate, tag
 from collector.tests.fakes import FakeFetcher
@@ -80,6 +81,34 @@ class CalendarTests(unittest.TestCase):  # REAL pages
         self.assertEqual((sale["date"], sale["end_date"]), ("2026-12-01", "2026-12-02"))
 
 
+def real_house():
+    with open(os.path.join(os.path.dirname(__file__), "..", "houses.json"), encoding="utf-8") as f:
+        return next(h for h in json.load(f)["houses"] if h["id"] == "gorringes")
+
+
+class SaleWantedTests(unittest.TestCase):  # REAL calendar page of 2 Dec 2026, real houses.json settings
+    def setUp(self):
+        self.house = real_house()
+
+    def test_house_and_garden_sales_are_read_but_not_jewels_wine_or_militaria(self):
+        wanted = lambda t: sale_wanted(self.house, t)  # noqa: E731
+        self.assertTrue(wanted("Toys & Transport | House & Garden Sales"))
+        self.assertTrue(wanted("House & Garden Sale"))
+        self.assertTrue(wanted("House  and  Garden Sale"))
+        self.assertTrue(wanted("Art & Design Post 1880"))
+        self.assertFalse(wanted("Fine Wine & Spirits"))
+        self.assertFalse(wanted("December Jewels | House & Garden Sales"))
+        self.assertFalse(wanted("House & Garden Sale | Militaria & Medals"))
+        self.assertFalse(wanted("Books & Manuscripts"))
+        self.assertFalse(wanted("Fine Jewellery, Silver & Watches"))
+
+    def test_real_calendar_of_2_dec(self):
+        sales = GorringesAdapter(FakeFetcher({CAL: fixture("calendar_021226.html")})).list_sales(dict(self.house, max_calendar_pages=1))
+        self.assertEqual([s["title"] for s in sales],
+                         ["Toys & Transport | House & Garden Sales", "House & Garden Sale", "House & Garden Sale",
+                          "House & Garden Sale", "House & Garden Sale"])
+
+
 class LotUrlTests(unittest.TestCase):  # REAL lot URLs
     def test_lot_number_and_refno(self):
         self.assertEqual(GorringesAdapter._lot_no(GRANT), "20")
@@ -107,11 +136,8 @@ LOT1 = lot_url("Th&233;odore-Rivi&232;re,-French-1857-1912,-An-elegant-you", 1, 
 
 
 def stored_lots():
-    """The 11 Gorringe's lots collected by hand earlier (data/lots.json, real data)."""
-    path = os.path.join(os.path.dirname(__file__), "..", "..", "data", "lots.json")
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    return [l for l in (data["lots"] if isinstance(data, dict) else data) if l["house_id"] == "gorringes"]
+    """The 11 Gorringe's lots collected by hand earlier (real data, kept as a fixture)."""
+    return json.loads(fixture("hand_collected_lots.json"))
 
 
 class ListingTests(unittest.TestCase):  # REAL page: auction-catalog/011226 (page 1 of 29)
@@ -201,6 +227,18 @@ class LotsTests(unittest.TestCase):  # real listing page + real lot page
         self.assertNotIn(LOT1, fetcher.calls)
         self.assertEqual((adapter.stats["reused"], adapter.stats["new"]), (1, 39))
         self.assertIn("_stored", lots[0])
+
+    def test_non_art_headlines_cost_no_lot_page(self):
+        """A mixed House & Garden listing: furniture, silver and pottery are dropped before any lot-page request;
+        a painting, a dated artist's print, an etching and an unclear headline are fetched."""
+        listing = fixture("catalog_mixed.html")
+        fetcher = RealCatalogueFakeFetcher({LIST_URL.format(1).replace("011226", "071226"): listing})
+        adapter = GorringesAdapter(fetcher)
+        lots = adapter.list_lots(HOUSE, dict(SALE, id="071226", url="https://auction.gorringes.co.uk/auction-catalog/071226"))
+        fetched = [re.search(r"refno=(\d+)", u).group(1) for u in fetcher.calls if "/auction-lot-detail/" in u]
+        self.assertEqual(fetched, ["90300002", "90300004", "90300005", "90300006"])
+        self.assertEqual(adapter.stats["new"], 4)
+        self.assertEqual(len(lots), 4)
 
     def test_sale_without_catalogue_has_no_lots(self):
         self.assertEqual(GorringesAdapter(FakeFetcher()).list_lots(HOUSE, dict(SALE, url=None)), [])
