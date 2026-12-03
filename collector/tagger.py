@@ -27,7 +27,9 @@ class NotArt(ValueError):
 
 
 _NON_ART = re.compile(r"\b(?:" + "|".join(map(re.escape, RULES["non_art_words"])) + r")(?:e?s)?\b", re.I)
-_ART_SIGNAL = re.compile(r"\b(?:" + "|".join(map(re.escape, RULES["art_signal_words"])) + r")", re.I)  # word starts: watercol...
+# Whole words (plural allowed: 'oil' and 'oils', not 'oiled'); a word ending in '*' is a word start ('watercol*').
+_ART_SIGNAL = re.compile(r"\b(?:" + "|".join(re.escape(w[:-1]) if w.endswith("*") else re.escape(w) + r"(?:e?s)?\b"
+                                              for w in RULES["art_signal_words"]) + r")", re.I)
 _SCULPTURE_WORDS = re.compile(r"\b(?:" + "|".join(map(re.escape, RULES["sculpture_words"])) + r")\b", re.I)
 _ART_TYPES = ("Painting", "Work on paper", "Print", "Photograph")
 

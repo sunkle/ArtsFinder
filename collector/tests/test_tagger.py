@@ -241,7 +241,7 @@ class HeadlinePreFilterTests(unittest.TestCase):
             "A pair of gilt framed mirrors and a watercolo", "Pair of Staffordshire figures"]
     SKIP = ["A Victorian mahogany chest of drawers", "A pair of silver candlesticks", "An 18ct gold diamond ring",
             "A Georgian longcase clock", "A Persian rug", "A gilt framed wall mirror", "A gentleman's wristwatch",
-            "A collection of LP records"]
+            "A collection of LP records", "A Victorian oiled oak chest", "A printed cotton rug"]  # whole words: not oil/print
 
     def test_art_headlines_are_kept_and_plain_objects_skipped(self):
         for h in self.KEEP:
