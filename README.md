@@ -49,9 +49,8 @@ Lots already stored for a house whose reader is missing (Gorringe's) are kept un
 6. **Open your site.** Settings, then Pages shows the address, like `https://YOURNAME.github.io/arts-finder/`.
    Open it in Safari, tap the Share button, then **Add to Home Screen**.
 
-After that it updates itself every night at about 02:17 UK time. You can also run it by hand any time
-(step 5). If GitHub is slow and starts the nightly run after 03:00 UK time, that night is skipped; the
-next night catches up.
+After that it updates itself every night, scheduled for 02:17 UTC. GitHub often starts it some hours late, which is fine: every
+scheduled run collects. You can also run it by hand any time (step 5).
 
 **It can switch itself off.** GitHub turns off scheduled jobs in a repository that has had no activity for
 60 days. The job saves `data/lots.json` whenever the lots change, which counts as activity, but a quiet
