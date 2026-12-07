@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T10:23:05Z",
+ "generated_at": "2026-12-07T11:33:08Z",
  "lots": [
   {
    "id": "gorringes-071226-1025",
@@ -113,6 +113,12 @@
    "id": "gorringes-071226-1182",
    "house_id": "gorringes",
    "url": "https://auction.gorringes.co.uk/auction-lot-detail/An-early-20th-century-half-size-rocking-horse-by-Lines-Bros.&salelot=071226++1182+&refno=90212786",
+   "last_day": "2026-12-07"
+  },
+  {
+   "id": "gorringes-071226-1216",
+   "house_id": "gorringes",
+   "url": "https://auction.gorringes.co.uk/auction-lot-detail/An-Art-Deco-style-green-and-clear-glass-wall-mirror,-width-4&salelot=071226++1216+&refno=90218811",
    "last_day": "2026-12-07"
   }
  ]
